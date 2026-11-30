@@ -1,0 +1,245 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C8B284A12FD0010000000001 /* BhromondishariApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8B284A12FD0010000000011 /* BhromondishariApp.swift */; };
+		C8B284A12FD0010000000002 /* NativeBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8B284A12FD0010000000012 /* NativeBridge.swift */; };
+		C8B284A12FD0010000000003 /* LandmarkMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8B284A12FD0010000000013 /* LandmarkMapView.swift */; };
+		C8B284A12FD0010000000004 /* MapLibre in Frameworks */ = {isa = PBXBuildFile; productRef = C8B284A12FD0010000000061 /* MapLibre */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		C8B284A12FD0010000000010 /* Bhromondishari.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Bhromondishari.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C8B284A12FD0010000000011 /* BhromondishariApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BhromondishariApp.swift; sourceTree = "<group>"; };
+		C8B284A12FD0010000000012 /* NativeBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeBridge.swift; sourceTree = "<group>"; };
+		C8B284A12FD0010000000013 /* LandmarkMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandmarkMapView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C8B284A12FD0010000000020 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (C8B284A12FD0010000000004 /* MapLibre in Frameworks */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C8B284A12FD0010000000021 = {
+			isa = PBXGroup;
+			children = (C8B284A12FD0010000000022 /* iosApp */, C8B284A12FD0010000000023 /* Products */,);
+			sourceTree = "<group>";
+		};
+		C8B284A12FD0010000000022 /* iosApp */ = {
+			isa = PBXGroup;
+			children = (
+				C8B284A12FD0010000000011 /* BhromondishariApp.swift */,
+				C8B284A12FD0010000000012 /* NativeBridge.swift */,
+				C8B284A12FD0010000000013 /* LandmarkMapView.swift */,
+			);
+			path = iosApp;
+			sourceTree = "<group>";
+		};
+		C8B284A12FD0010000000023 /* Products */ = {
+			isa = PBXGroup;
+			children = (C8B284A12FD0010000000010 /* Bhromondishari.app */,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C8B284A12FD0010000000030 /* iosApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C8B284A12FD0010000000051 /* Build configuration list for PBXNativeTarget "iosApp" */;
+			buildPhases = (
+				C8B284A12FD0010000000032 /* Build Compose framework */,
+				C8B284A12FD0010000000033 /* Sources */,
+				C8B284A12FD0010000000020 /* Frameworks */,
+				C8B284A12FD0010000000034 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = iosApp;
+			packageProductDependencies = (C8B284A12FD0010000000061 /* MapLibre */,);
+			productName = Bhromondishari;
+			productReference = C8B284A12FD0010000000010 /* Bhromondishari.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C8B284A12FD0010000000031 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = C8B284A12FD0010000000050 /* Build configuration list for PBXProject "iosApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = C8B284A12FD0010000000021;
+			packageReferences = (C8B284A12FD0010000000060 /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */,);
+			productRefGroup = C8B284A12FD0010000000023 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (C8B284A12FD0010000000030 /* iosApp */,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C8B284A12FD0010000000034 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C8B284A12FD0010000000032 /* Build Compose framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			name = "Build Compose framework";
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\ncd \"$SRCROOT/..\"\n/bin/sh ./gradlew :composeApp:embedAndSignAppleFrameworkForXcode\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C8B284A12FD0010000000033 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8B284A12FD0010000000001 /* BhromondishariApp.swift in Sources */,
+				C8B284A12FD0010000000002 /* NativeBridge.swift in Sources */,
+				C8B284A12FD0010000000003 /* LandmarkMapView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		C8B284A12FD0010000000040 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C8B284A12FD0010000000041 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.5;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		C8B284A12FD0010000000042 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bhromondishari · ভ্রমন্দিশারি";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", ComposeApp, "-lsqlite3",);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bhromondishari.app;
+				PRODUCT_NAME = Bhromondishari;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C8B284A12FD0010000000043 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../composeApp/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Bhromondishari · ভ্রমন্দিশারি";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = ("$(inherited)", "-framework", ComposeApp, "-lsqlite3",);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bhromondishari.app;
+				PRODUCT_NAME = Bhromondishari;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C8B284A12FD0010000000050 /* Build configuration list for PBXProject "iosApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (C8B284A12FD0010000000040 /* Debug */, C8B284A12FD0010000000041 /* Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C8B284A12FD0010000000051 /* Build configuration list for PBXNativeTarget "iosApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (C8B284A12FD0010000000042 /* Debug */, C8B284A12FD0010000000043 /* Release */,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C8B284A12FD0010000000060 /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/maplibre/maplibre-gl-native-distribution";
+			requirement = {kind = exactVersion; version = 7.0.0; };
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C8B284A12FD0010000000061 /* MapLibre */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C8B284A12FD0010000000060 /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */;
+			productName = MapLibre;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C8B284A12FD0010000000031 /* Project object */;
+}
