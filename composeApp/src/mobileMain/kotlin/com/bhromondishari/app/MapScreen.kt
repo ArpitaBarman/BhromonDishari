@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,9 +53,11 @@ internal fun MapWorkspace(
     camera: MapCamera,
     onCameraChange: (MapCamera) -> Unit,
     onPickPhoto: () -> Unit,
+    onExplore: () -> Unit,
 ) {
     var tileError by remember { mutableStateOf(false) }
     val selected = state.landmarks.firstOrNull { it.id == state.selectedId }
+    val markers = remember(state.landmarks) { state.landmarks.map { MapMarker(it.id, it.coordinates) } }
     val onMap = state.screen == AppScreen.Map
     val picking = state.screen == AppScreen.PickPin
     val focus = LocalFocusManager.current
@@ -65,7 +68,7 @@ internal fun MapWorkspace(
     }
 
     Column(Modifier.fillMaxSize()) {
-        WorkspaceHeader(state, controller)
+        WorkspaceHeader(state, controller, onExplore)
         HorizontalDivider()
         if (onMap) {
             CatalogNotices(state, onRefresh = controller::refresh)
@@ -97,7 +100,7 @@ internal fun MapWorkspace(
             }
             val map: @Composable (Modifier) -> Unit = { modifier ->
                 PlatformMap(
-                    landmarks = state.landmarks,
+                    markers = markers,
                     selectedId = state.selectedId,
                     draftPoint = if (onMap) null else state.draft.pin,
                     picking = picking,
@@ -128,7 +131,7 @@ internal fun MapWorkspace(
 }
 
 @Composable
-private fun WorkspaceHeader(state: AppState, controller: AppController) {
+private fun WorkspaceHeader(state: AppState, controller: AppController, onExplore: () -> Unit) {
     val title = when (state.screen) {
         AppScreen.Draft -> Res.string.add_landmark
         AppScreen.PickPin -> Res.string.pick_pin
@@ -163,13 +166,16 @@ private fun WorkspaceHeader(state: AppState, controller: AppController) {
                 }
             }
             if (state.screen == AppScreen.Map) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = controller::openDraft) {
                         val label = if (state.draft != LandmarkDraft()) Res.string.return_to_draft else Res.string.add_landmark
                         Text(stringResource(label))
                     }
                     OutlinedButton(onClick = controller::refresh, enabled = !state.busy) {
                         Text(stringResource(Res.string.refresh))
+                    }
+                    TextButton(onClick = onExplore) {
+                        Text(stringResource(Res.string.tourist_spots))
                     }
                 }
             }
@@ -229,7 +235,7 @@ private fun Notice(message: String) {
 }
 
 @Composable
-private fun MapAttribution() {
+internal fun MapAttribution() {
     val uriHandler = LocalUriHandler.current
     Surface(color = MaterialTheme.colorScheme.surface) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.End) {
@@ -266,6 +272,7 @@ private fun LandmarkDetails(landmark: Landmark, controller: AppController) {
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+    DirectionsButton(landmark.coordinates)
     val url = landmark.photoUrl
     if (url != null) {
         val bitmap by produceState<ImageBitmap?>(null, url) {

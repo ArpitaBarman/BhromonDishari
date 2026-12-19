@@ -5,6 +5,8 @@ import androidx.compose.ui.Modifier
 
 data class MapCamera(val center: Coordinates, val zoom: Double)
 
+data class MapMarker(val id: Long, val coordinates: Coordinates)
+
 sealed interface PhotoPickerResult {
     data object Cancelled : PhotoPickerResult
     data class Selected(val photo: LandmarkPhoto) : PhotoPickerResult
@@ -13,7 +15,7 @@ sealed interface PhotoPickerResult {
 
 @Composable
 expect fun PlatformMap(
-    landmarks: List<Landmark>,
+    markers: List<MapMarker>,
     selectedId: Long?,
     draftPoint: Coordinates?,
     picking: Boolean,
@@ -27,3 +29,12 @@ expect fun PlatformMap(
 
 @Composable
 expect fun rememberPhotoPicker(onResult: (PhotoPickerResult) -> Unit): () -> Unit
+
+internal sealed interface LocationResult {
+    data class Found(val point: Coordinates) : LocationResult
+    data object Denied : LocationResult
+    data object Unavailable : LocationResult
+}
+
+@Composable
+internal expect fun rememberLocationRequester(onResult: (LocationResult) -> Unit): () -> Unit

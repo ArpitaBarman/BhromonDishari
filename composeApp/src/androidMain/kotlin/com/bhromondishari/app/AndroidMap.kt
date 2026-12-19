@@ -35,7 +35,7 @@ import org.maplibre.android.tile.TileOperation
 
 @Composable
 actual fun PlatformMap(
-    landmarks: List<Landmark>,
+    markers: List<MapMarker>,
     selectedId: Long?,
     draftPoint: Coordinates?,
     picking: Boolean,
@@ -80,7 +80,7 @@ actual fun PlatformMap(
         }
     }
     SideEffect {
-        binding.update(Markers(landmarks, selectedId, draftPoint), picking, camera)
+        binding.update(Markers(markers, selectedId, draftPoint), picking, camera)
     }
     key(binding) {
         AndroidView(factory = { binding.view }, modifier = modifier)
@@ -255,16 +255,16 @@ private fun LatLng.toCoordinates(): Coordinates = Coordinates(latitude, wrap().l
 private data class Tile(val x: Int, val y: Int, val zoom: Int, val wrap: Int)
 
 private data class Markers(
-    val landmarks: List<Landmark>,
+    val points: List<MapMarker>,
     val selectedId: Long?,
     val draft: Coordinates?,
 ) {
     fun geoJson(): String = buildJsonObject {
         put("type", "FeatureCollection")
         putJsonArray("features") {
-            for (landmark in landmarks) {
-                val id = landmark.id.toString()
-                add(marker(landmark.coordinates, id, landmark.id == selectedId, isDraft = false))
+            for (point in points) {
+                val id = point.id.toString()
+                add(marker(point.coordinates, id, point.id == selectedId, isDraft = false))
             }
             draft?.let { add(marker(it, "draft", selected = false, isDraft = true)) }
         }

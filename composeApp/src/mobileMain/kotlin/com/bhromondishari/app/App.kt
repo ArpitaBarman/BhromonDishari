@@ -17,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -61,6 +62,7 @@ private val initialCamera = MapCamera(Coordinates(latitude = 23.81, longitude = 
 fun App(controller: AppController) {
     val state by controller.state.collectAsState()
     var camera by remember(state.sessionToken) { mutableStateOf(initialCamera) }
+    var exploring by remember(state.sessionToken) { mutableStateOf(false) }
     var photoSession by remember { mutableStateOf<Long?>(null) }
     val launchPhotoPicker = rememberPhotoPicker { result ->
         val launchedFor = photoSession
@@ -82,9 +84,11 @@ fun App(controller: AppController) {
                     .windowInsetsPadding(WindowInsets.safeDrawing)
                     .imePadding(),
             ) {
-                when (state.screen) {
+                if (exploring) {
+                    TouristGuide(onClose = { exploring = false })
+                } else when (state.screen) {
                     AppScreen.SignIn, AppScreen.Register, AppScreen.Connect -> key(state.screen, state.sessionToken) {
-                        AccessScreen(state, controller)
+                        AccessScreen(state, controller, onExplore = { exploring = true })
                     }
 
                     AppScreen.Map, AppScreen.Draft, AppScreen.PickPin -> MapWorkspace(
@@ -98,6 +102,7 @@ fun App(controller: AppController) {
                                 launchPhotoPicker()
                             }
                         },
+                        onExplore = { exploring = true },
                     )
                 }
             }
@@ -106,7 +111,7 @@ fun App(controller: AppController) {
 }
 
 @Composable
-private fun AccessScreen(state: AppState, controller: AppController) {
+private fun AccessScreen(state: AppState, controller: AppController, onExplore: () -> Unit) {
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmation by remember { mutableStateOf("") }
@@ -220,6 +225,18 @@ private fun AccessScreen(state: AppState, controller: AppController) {
                             )
                         )
                     }
+                }
+            }
+            if (!registering) {
+                OutlinedButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !state.busy,
+                    onClick = {
+                        focus.clearFocus()
+                        onExplore()
+                    },
+                ) {
+                    Text(stringResource(Res.string.tourist_spots))
                 }
             }
         }

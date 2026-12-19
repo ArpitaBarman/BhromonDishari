@@ -18,6 +18,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import platform.Foundation.NSData
 import platform.Foundation.create
+import platform.Foundation.getBytes
 import platform.UIKit.UIViewController
 
 internal val LocalIosBridge = staticCompositionLocalOf<IosNativeBridge> {

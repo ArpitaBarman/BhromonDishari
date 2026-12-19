@@ -1,0 +1,166 @@
+package com.bhromondishari.app
+
+import com.bhromondishari.app.SpotCategory.Faith
+import com.bhromondishari.app.SpotCategory.Heritage
+import com.bhromondishari.app.SpotCategory.Museum
+import com.bhromondishari.app.SpotCategory.Nature
+import com.bhromondishari.app.SpotCategory.Waterfront
+
+internal val banglaAreaNames = mapOf(
+    "Bagerhat" to "বাগেরহাট",
+    "Bandarban" to "বান্দরবান",
+    "Barishal" to "বরিশাল",
+    "Bogura" to "বগুড়া",
+    "Chapainawabganj" to "চাঁপাইনবাবগঞ্জ",
+    "Chattogram" to "চট্টগ্রাম",
+    "Cox's Bazar" to "কক্সবাজার",
+    "Cumilla" to "কুমিল্লা",
+    "Dhaka" to "ঢাকা",
+    "Dinajpur" to "দিনাজপুর",
+    "Gazipur" to "গাজীপুর",
+    "Jashore" to "যশোর",
+    "Jhalokati" to "ঝালকাঠি",
+    "Khulna" to "খুলনা",
+    "Kushtia" to "কুষ্টিয়া",
+    "Manikganj" to "মানিকগঞ্জ",
+    "Meherpur" to "মেহেরপুর",
+    "Moulvibazar" to "মৌলভীবাজার",
+    "Mymensingh" to "ময়মনসিংহ",
+    "Naogaon" to "নওগাঁ",
+    "Narayanganj" to "নারায়ণগঞ্জ",
+    "Natore" to "নাটোর",
+    "Patuakhali" to "পটুয়াখালী",
+    "Rajshahi" to "রাজশাহী",
+    "Rangamati" to "রাঙামাটি",
+    "Rangpur" to "রংপুর",
+    "Sherpur" to "শেরপুর",
+    "Sylhet" to "সিলেট",
+    "Tangail" to "টাঙ্গাইল",
+)
+
+internal val touristSpots = listOf(
+    // Dhaka Division
+    spot(101, "Lalbagh Fort", "লালবাগ কেল্লা", "Dhaka", "Dhaka", Heritage, 23.7190, 90.3881),
+    spot(102, "Ahsan Manzil", "আহসান মঞ্জিল", "Dhaka", "Dhaka", Museum, 23.70860, 90.40606),
+    spot(103, "Bangladesh National Museum", "বাংলাদেশ জাতীয় জাদুঘর", "Dhaka", "Dhaka", Museum, 23.73750, 90.39450),
+    spot(104, "Liberation War Museum", "মুক্তিযুদ্ধ জাদুঘর", "Dhaka", "Dhaka", Museum, 23.77573, 90.36972,
+        arrivalNote = "The museum is in Agargaon near the Agargaon metro station."),
+    spot(105, "Central Shaheed Minar", "কেন্দ্রীয় শহীদ মিনার", "Dhaka", "Dhaka", Heritage, 23.72722, 90.39667),
+    spot(106, "Dhakeshwari Temple", "ঢাকেশ্বরী মন্দির", "Dhaka", "Dhaka", Faith, 23.72261, 90.39002),
+    spot(107, "National Botanical Garden", "জাতীয় উদ্ভিদ উদ্যান", "Dhaka", "Dhaka", Nature, 23.81655, 90.34839),
+    spot(108, "Bangladesh National Zoo", "বাংলাদেশ জাতীয় চিড়িয়াখানা", "Dhaka", "Dhaka", Nature, 23.81267, 90.34461),
+    spot(109, "Ramna Park", "রমনা উদ্যান", "Dhaka", "Dhaka", Nature, 23.7380, 90.4010),
+    spot(110, "National Martyrs' Memorial", "জাতীয় স্মৃতিসৌধ", "Dhaka", "Dhaka", Heritage, 23.91122, 90.25483,
+        arrivalNote = "The memorial is in Savar, northwest of central Dhaka."),
+    spot(111, "Panam City, Sonargaon", "পানাম নগর", "Narayanganj", "Dhaka", Heritage, 23.6560, 90.6042),
+    spot(112, "Sonargaon Folk Art and Craft Museum", "সোনারগাঁ লোক ও কারুশিল্প জাদুঘর", "Narayanganj", "Dhaka", Museum, 23.64870, 90.60158),
+    spot(113, "Baliati Palace", "বালিয়াটি জমিদার বাড়ি", "Manikganj", "Dhaka", Heritage, 23.99470, 90.04240),
+    spot(114, "Mohera Zamindar Bari", "মহেড়া জমিদার বাড়ি", "Tangail", "Dhaka", Heritage, 24.1626, 90.0420),
+    spot(115, "Bhawal National Park", "ভাওয়াল জাতীয় উদ্যান", "Gazipur", "Dhaka", Nature, 24.09583, 90.40389),
+
+    // Chattogram Division
+    spot(201, "Laboni Beach, Cox's Bazar", "লাবণী সৈকত", "Cox's Bazar", "Chattogram", Waterfront, 21.42621, 91.97114,
+        arrivalNote = "Follow Laboni Beach Road to the beach access in Cox's Bazar town."),
+    spot(202, "Inani Beach", "ইনানী সৈকত", "Cox's Bazar", "Chattogram", Waterfront, 21.2329, 92.0463,
+        arrivalNote = "Use Marine Drive south from Cox's Bazar. The beach is a short walk from the road."),
+    spot(203, "Himchari Waterfall", "হিমছড়ি ঝরনা", "Cox's Bazar", "Chattogram", Nature, 21.35474, 92.02571,
+        arrivalNote = "Take Marine Drive to Himchari and walk from the park entrance."),
+    spot(204, "Patenga Beach", "পতেঙ্গা সমুদ্র সৈকত", "Chattogram", "Chattogram", Waterfront, 22.23444, 91.79226),
+    spot(205, "Foy's Lake", "ফয়'স লেক", "Chattogram", "Chattogram", Waterfront, 22.3724, 91.7928,
+        arrival = Coordinates(22.36841, 91.79624),
+        arrivalNote = "Use Foy's Lake Amusement World on Zakir Hossain Road to reach the visitor area."),
+    spot(206, "Ethnological Museum", "জাতিতাত্ত্বিক জাদুঘর", "Chattogram", "Chattogram", Museum, 22.3280, 91.8150),
+    spot(207, "Chattogram War Cemetery", "চট্টগ্রাম যুদ্ধ সমাধিক্ষেত্র", "Chattogram", "Chattogram", Heritage, 22.35730, 91.82850),
+    spot(208, "Shalban Vihara", "শালবন বিহার", "Cumilla", "Chattogram", Heritage, 23.42623, 91.13721,
+        arrivalNote = "Follow the route to the Mainamati archaeological complex in Kotbari."),
+    spot(209, "Mainamati War Cemetery", "ময়নামতি যুদ্ধ সমাধিক্ষেত্র", "Cumilla", "Chattogram", Heritage, 23.48703, 91.11293),
+    spot(210, "Rangamati Hanging Bridge", "রাঙামাটির ঝুলন্ত সেতু", "Rangamati", "Chattogram", Waterfront, 22.6331, 92.1876,
+        arrivalNote = "Approach through Hanging Bridge Road from Rangamati town. The bridge is crossed on foot."),
+    spot(211, "Nilachal Viewpoint", "নীলাচল", "Bandarban", "Chattogram", Nature, 22.1670, 92.2131,
+        arrivalNote = "The approach is a hill road from Bandarban town through Tigerpara."),
+    spot(212, "Kaptai National Park", "কাপ্তাই জাতীয় উদ্যান", "Rangamati", "Chattogram", Nature, 22.49995, 92.17739),
+
+    // Sylhet Division
+    spot(301, "Keane Bridge", "কীন ব্রিজ", "Sylhet", "Sylhet", Heritage, 24.8876, 91.8681),
+    spot(302, "Shah Jalal Dargah", "হযরত শাহজালালের মাজার", "Sylhet", "Sylhet", Faith, 24.9026, 91.8666),
+    spot(303, "Jaflong", "জাফলং", "Sylhet", "Sylhet", Waterfront, 25.16338, 92.01752),
+    spot(304, "Ratargul Swamp Forest", "রাতারগুল জলাবন", "Sylhet", "Sylhet", Nature, 25.01260, 91.92510,
+        arrival = Coordinates(25.00633, 91.91653),
+        arrivalNote = "The route ends at Motorghat. Arrange a small boat there to visit the swamp forest."),
+    spot(305, "Lawachara National Park", "লাউয়াছড়া জাতীয় উদ্যান", "Moulvibazar", "Sylhet", Nature, 24.31972, 91.78361,
+        arrivalNote = "Approach via the Sreemangal–Bhanugach road and continue on the park's foot trails."),
+    spot(306, "Madhabpur Lake", "মাধবপুর লেক", "Moulvibazar", "Sylhet", Waterfront, 24.2812, 91.8181,
+        arrivalNote = "Reach the lake through Madhabpur Tea Estate in Kamalganj."),
+    spot(307, "Osmani Museum", "ওসমানী জাদুঘর", "Sylhet", "Sylhet", Museum, 24.8940, 91.8773),
+    spot(308, "Khadimnagar National Park", "খাদিমনগর জাতীয় উদ্যান", "Sylhet", "Sylhet", Nature, 24.95722, 91.94025),
+
+    // Rajshahi Division
+    spot(401, "Paharpur (Somapura Mahavihara)", "পাহাড়পুর বৌদ্ধ বিহার", "Naogaon", "Rajshahi", Heritage, 25.03111, 88.97694),
+    spot(402, "Mahasthangarh", "মহাস্থানগড়", "Bogura", "Rajshahi", Heritage, 24.96111, 89.34278),
+    spot(403, "Puthia Temple Complex", "পুঠিয়া মন্দির কমপ্লেক্স", "Rajshahi", "Rajshahi", Heritage, 24.3681, 88.8667),
+    spot(404, "Varendra Research Museum", "বরেন্দ্র গবেষণা জাদুঘর", "Rajshahi", "Rajshahi", Museum, 24.36711, 88.59238),
+    spot(405, "Bagha Mosque", "বাঘা মসজিদ", "Rajshahi", "Rajshahi", Faith, 24.1962, 88.8393),
+    spot(406, "Choto Sona Mosque", "ছোট সোনা মসজিদ", "Chapainawabganj", "Rajshahi", Faith, 24.8137, 88.1432),
+    spot(407, "Darasbari Mosque Ruins", "দারাসবাড়ি মসজিদ", "Chapainawabganj", "Rajshahi", Heritage, 24.8324, 88.1344),
+    spot(408, "Natore Rajbari", "নাটোর রাজবাড়ি", "Natore", "Rajshahi", Heritage, 24.4202, 88.9915),
+
+    // Rangpur Division
+    spot(501, "Kantajew Temple", "কান্তজিউ মন্দির", "Dinajpur", "Rangpur", Faith, 25.79056, 88.66667),
+    spot(502, "Tajhat Palace", "তাজহাট রাজবাড়ি", "Rangpur", "Rangpur", Museum, 25.7251, 89.2804),
+    spot(503, "Ramsagar National Park", "রামসাগর জাতীয় উদ্যান", "Dinajpur", "Rangpur", Nature, 25.55472, 88.62333),
+    spot(504, "Dinajpur Rajbari", "দিনাজপুর রাজবাড়ি", "Dinajpur", "Rangpur", Heritage, 25.64603, 88.65551),
+    spot(505, "Carmichael College", "কারমাইকেল কলেজ", "Rangpur", "Rangpur", Heritage, 25.7188, 89.2550,
+        arrivalNote = "The historic buildings are on an active college campus. Ask at the gate about visitor access."),
+
+    // Khulna Division
+    spot(601, "Sixty Dome Mosque", "ষাট গম্বুজ মসজিদ", "Bagerhat", "Khulna", Heritage, 22.67444, 89.74194),
+    spot(602, "Nine Dome Mosque", "নয় গম্বুজ মসজিদ", "Bagerhat", "Khulna", Heritage, 22.65861, 89.75528),
+    spot(603, "Khan Jahan Ali's Tomb", "খান জাহান আলীর মাজার", "Bagerhat", "Khulna", Faith, 22.66094, 89.75840),
+    spot(604, "Shilaidaha Kuthibari", "শিলাইদহ কুঠিবাড়ি", "Kushtia", "Khulna", Museum, 23.91964, 89.21996),
+    spot(605, "Lalon Akhra (Lalon Shah Shrine)", "লালন আখড়া", "Kushtia", "Khulna", Faith, 23.89579, 89.15210),
+    spot(606, "Mujibnagar Memorial", "মুজিবনগর স্মৃতিসৌধ", "Meherpur", "Khulna", Heritage, 23.64718, 88.59370),
+    spot(607, "Karamjal Ecotourism Centre, Sundarbans", "করমজল ইকো ট্যুরিজম কেন্দ্র", "Bagerhat", "Khulna", Nature, 22.4283, 89.5909,
+        arrival = Coordinates(22.47874, 89.59157),
+        arrivalNote = "The route ends at Mongla Ferry Ghat. Continue by tourist boat to Karamjal."),
+    spot(608, "Michael Madhusudan Dutt Memorial House", "মাইকেল মধুসূদন দত্তের স্মৃতিবাড়ি", "Jashore", "Khulna", Museum, 22.81918, 89.16348),
+
+    // Barishal Division
+    spot(701, "Kuakata Sea Beach", "কুয়াকাটা সমুদ্র সৈকত", "Patuakhali", "Barishal", Waterfront, 21.81853, 90.12088,
+        arrivalNote = "Follow the main road through Kuakata to the central beach access."),
+    spot(702, "Durga Sagar", "দুর্গাসাগর", "Barishal", "Barishal", Waterfront, 22.76111, 90.28917),
+    spot(703, "Guthia Mosque", "গুঠিয়া মসজিদ", "Barishal", "Barishal", Faith, 22.81929, 90.25027),
+    spot(704, "Oxford Mission Church", "অক্সফোর্ড মিশন গির্জা", "Barishal", "Barishal", Faith, 22.7042, 90.3628),
+    spot(705, "Kirtipasha Palace", "কীর্তিপাশা জমিদার বাড়ি", "Jhalokati", "Barishal", Heritage, 22.6819, 90.1707),
+    spot(706, "Bhimruli Floating Guava Market", "ভীমরুলী ভাসমান পেয়ারা বাজার", "Jhalokati", "Barishal", Waterfront, 22.71343, 90.16264,
+        arrivalNote = "The pin is near Bhimruli Bazaar. Ask locally for the boat landing and market activity."),
+
+    // Mymensingh Division
+    spot(801, "Shashi Lodge", "শশী লজ", "Mymensingh", "Mymensingh", Heritage, 24.76179, 90.40299),
+    spot(802, "Muktagachha Rajbari", "মুক্তাগাছা জমিদার বাড়ি", "Mymensingh", "Mymensingh", Heritage, 24.7694, 90.2555),
+    spot(803, "Zainul Abedin Museum", "জয়নুল আবেদিন সংগ্রহশালা", "Mymensingh", "Mymensingh", Museum, 24.7703, 90.3951),
+    spot(804, "Alexander Castle", "আলেকজান্ডার ক্যাসল", "Mymensingh", "Mymensingh", Heritage, 24.7657, 90.4019),
+    spot(805, "Madhutila Eco Park", "মধুটিলা ইকোপার্ক", "Sherpur", "Mymensingh", Nature, 25.2059, 90.1532),
+)
+
+private fun spot(
+    id: Long,
+    name: String,
+    banglaName: String,
+    district: String,
+    division: String,
+    category: SpotCategory,
+    latitude: Double,
+    longitude: Double,
+    arrival: Coordinates = Coordinates(latitude, longitude),
+    arrivalNote: String? = null,
+): TouristSpot = TouristSpot(
+    id = id,
+    name = name,
+    banglaName = banglaName,
+    district = district,
+    division = division,
+    category = category,
+    coordinates = Coordinates(latitude, longitude),
+    arrivalCoordinates = arrival,
+    arrivalNote = arrivalNote,
+)

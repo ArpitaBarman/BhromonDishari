@@ -70,7 +70,7 @@ final class LandmarkMapView: UIView, MLNMapViewDelegate {
     required init?(coder: NSCoder) { fatalError("Use init(callbacks:)") }
 
     func update(
-        landmarks: [Landmark],
+        markers: [MapMarker],
         selectedId: Int64?,
         draftPoint: Coordinates?,
         picking: Bool,
@@ -89,12 +89,12 @@ final class LandmarkMapView: UIView, MLNMapViewDelegate {
             applyingCamera = false
         }
 
-        var next = landmarks.map { landmark in
+        var next = markers.map { marker in
             Marker(
-                id: String(landmark.id),
-                latitude: landmark.coordinates.latitude,
-                longitude: landmark.coordinates.longitude,
-                kind: landmark.id == selectedId ? "selected" : "landmark"
+                id: String(marker.id),
+                latitude: marker.coordinates.latitude,
+                longitude: marker.coordinates.longitude,
+                kind: marker.id == selectedId ? "selected" : "landmark"
             )
         }
         if let draftPoint {
@@ -105,8 +105,8 @@ final class LandmarkMapView: UIView, MLNMapViewDelegate {
                 kind: "draft"
             ))
         }
-        if next != markers {
-            markers = next
+        if next != self.markers {
+            self.markers = next
             drawMarkers()
         }
     }

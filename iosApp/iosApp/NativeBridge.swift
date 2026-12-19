@@ -1,13 +1,17 @@
 import CommonCrypto
 import ComposeApp
+import CoreLocation
 import PhotosUI
 import Security
 import UIKit
 import UniformTypeIdentifiers
 
-final class NativeBridge: NSObject, IosNativeBridge, PHPickerViewControllerDelegate {
+final class NativeBridge: NSObject, IosNativeBridge, PHPickerViewControllerDelegate, CLLocationManagerDelegate {
     weak var presenter: UIViewController?
     private var photoCallback: IosPhotoCallback?
+    private var locationCallback: IosLocationCallback?
+    private var locationManager: CLLocationManager?
+    private var locationTimeout: DispatchWorkItem?
 
     func normalizeUsername(username: String) -> String {
         username.precomposedStringWithCanonicalMapping
@@ -89,14 +93,14 @@ final class NativeBridge: NSObject, IosNativeBridge, PHPickerViewControllerDeleg
 
     func updateMap(
         view: UIView,
-        landmarks: [Landmark],
+        markers: [MapMarker],
         selectedId: KotlinLong?,
         draftPoint: Coordinates?,
         picking: Bool,
         camera: MapCamera
     ) {
         (view as? LandmarkMapView)?.update(
-            landmarks: landmarks,
+            markers: markers,
             selectedId: selectedId?.int64Value,
             draftPoint: draftPoint,
             picking: picking,
@@ -106,6 +110,72 @@ final class NativeBridge: NSObject, IosNativeBridge, PHPickerViewControllerDeleg
 
     func releaseMap(view: UIView) {
         (view as? LandmarkMapView)?.tearDown()
+    }
+
+    func requestLocation(callback: IosLocationCallback) {
+        cancelLocationRequest()
+        let manager = CLLocationManager()
+        locationManager = manager
+        locationCallback = callback
+        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+        manager.delegate = self
+        if manager.authorizationStatus == .notDetermined {
+            manager.requestWhenInUseAuthorization()
+        } else {
+            locationManagerDidChangeAuthorization(manager)
+        }
+    }
+
+    func cancelLocationRequest() {
+        locationTimeout?.cancel()
+        locationTimeout = nil
+        locationManager?.delegate = nil
+        locationManager?.stopUpdatingLocation()
+        locationManager = nil
+        locationCallback = nil
+    }
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        guard manager === locationManager else { return }
+        switch manager.authorizationStatus {
+        case .authorizedAlways, .authorizedWhenInUse:
+            guard locationTimeout == nil else { return }
+            let timeout = DispatchWorkItem { [weak self, weak manager] in
+                guard let self, let manager else { return }
+                self.finishLocation(manager: manager, coordinate: nil)
+            }
+            locationTimeout = timeout
+            DispatchQueue.main.asyncAfter(deadline: .now() + 12, execute: timeout)
+            manager.requestLocation()
+        case .denied, .restricted:
+            let callback = locationCallback
+            cancelLocationRequest()
+            callback?.denied()
+        case .notDetermined:
+            break
+        @unknown default:
+            finishLocation(manager: manager, coordinate: nil)
+        }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        let point = locations.last(where: { $0.horizontalAccuracy >= 0 })?.coordinate
+        finishLocation(manager: manager, coordinate: point)
+    }
+
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        finishLocation(manager: manager, coordinate: nil)
+    }
+
+    private func finishLocation(manager: CLLocationManager, coordinate: CLLocationCoordinate2D?) {
+        guard manager === locationManager else { return }
+        let callback = locationCallback
+        cancelLocationRequest()
+        if let coordinate, CLLocationCoordinate2DIsValid(coordinate) {
+            callback?.found(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        } else {
+            callback?.unavailable()
+        }
     }
 
     func pickPhoto(callback: IosPhotoCallback) {

@@ -27,7 +27,7 @@ interface IosNativeBridge {
     fun createMap(callbacks: IosMapCallbacks): UIView
     fun updateMap(
         view: UIView,
-        landmarks: List<Landmark>,
+        markers: List<MapMarker>,
         selectedId: Long?,
         draftPoint: Coordinates?,
         picking: Boolean,
@@ -35,6 +35,8 @@ interface IosNativeBridge {
     )
     fun releaseMap(view: UIView)
     fun pickPhoto(callback: IosPhotoCallback)
+    fun requestLocation(callback: IosLocationCallback)
+    fun cancelLocationRequest()
 }
 
 interface IosMapCallbacks {
@@ -52,10 +54,16 @@ interface IosPhotoCallback {
     fun rejectUnreadable()
 }
 
+interface IosLocationCallback {
+    fun found(latitude: Double, longitude: Double)
+    fun denied()
+    fun unavailable()
+}
+
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 actual fun PlatformMap(
-    landmarks: List<Landmark>,
+    markers: List<MapMarker>,
     selectedId: Long?,
     draftPoint: Coordinates?,
     picking: Boolean,
@@ -88,13 +96,34 @@ actual fun PlatformMap(
         },
         modifier = modifier,
         update = { view ->
-            bridge.updateMap(view, landmarks, selectedId, draftPoint, picking, camera)
+            bridge.updateMap(view, markers, selectedId, draftPoint, picking, camera)
         },
         onRelease = bridge::releaseMap,
         properties = UIKitInteropProperties(
             interactionMode = UIKitInteropInteractionMode.NonCooperative,
         ),
     )
+}
+
+@Composable
+internal actual fun rememberLocationRequester(onResult: (LocationResult) -> Unit): () -> Unit {
+    val bridge = LocalIosBridge.current
+    val latestResult = rememberUpdatedState(onResult)
+    DisposableEffect(bridge) {
+        onDispose { bridge.cancelLocationRequest() }
+    }
+    return {
+        bridge.requestLocation(object : IosLocationCallback {
+            override fun found(latitude: Double, longitude: Double) {
+                val point = Coordinates(latitude, longitude)
+                if (point.isValid) latestResult.value(LocationResult.Found(point)) else unavailable()
+            }
+
+            override fun denied() = latestResult.value(LocationResult.Denied)
+
+            override fun unavailable() = latestResult.value(LocationResult.Unavailable)
+        })
+    }
 }
 
 @Composable
